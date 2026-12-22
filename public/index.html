@@ -3,8 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d0c0a">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <title>Alkitab Melayu</title>
 <link rel="icon" type="image/png" href="AMLog.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icon-180.png">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f5f0e6;--panel:#fffdf8;--ink:#1c1912;--mute:#7b705e;--line:#e2d8c3;--gold:#946e1f;--goldbg:rgba(148,110,31,.1);--sh:0 18px 50px -28px rgba(70,45,0,.45);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -168,6 +172,50 @@ img,svg,video,canvas{max-width:100%;height:auto}
 .rw-ct a:hover .ic,.rw-ct a:focus-visible .ic{border-color:var(--gold);background:var(--goldbg)}
 .rw-foot small{display:block;margin-top:30px;color:var(--mute);font-size:12px;letter-spacing:.08em}
 @media(max-width:480px){.rw-blk{padding:62px 20px 22px}.rw-no{top:18px;left:20px}}
+
+/* Install, reading preference and compact admin panels */
+.install-btn{margin-right:12px;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;border-color:var(--gold);color:var(--gold)}
+.install-btn svg{width:16px;height:16px;flex:none}
+.cursor-btn{font-size:17px;padding:7px 12px;min-width:38px;line-height:1.1}
+.cursor-btn[aria-pressed="true"]{color:var(--gold);border-color:var(--gold);background:var(--goldbg)}
+@media(pointer:fine){
+  html[data-cursor="cross"],html[data-cursor="cross"] body,html[data-cursor="cross"] .reading{cursor:url('/cross-cursor.png') 8 5,auto}
+  html[data-cursor="cross"] :is(a,button,summary,label.tg,select,.dd,.chip){cursor:url('/cross-cursor.png') 8 5,pointer}
+  html[data-cursor="cross"] :is(input:not([type="checkbox"]),textarea){cursor:text}
+}
+.box.install-box p{font:400 15px/1.65 Inter,sans-serif;color:var(--mute)}
+.box.install-box strong{color:var(--ink)}
+.box.install-box{color:var(--ink);max-width:420px;width:calc(100% - 32px)}
+.box.install-box::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(4px)}
+.admin-fold{border:1px solid var(--line);border-radius:13px;margin-top:16px;overflow:hidden}
+.admin-fold summary{list-style:none;display:flex;align-items:center;gap:10px;padding:13px 15px;cursor:pointer;color:var(--ink);font-weight:500}
+.admin-fold summary::-webkit-details-marker{display:none}
+.admin-fold summary::before{content:"";flex:none;width:8px;height:8px;border-right:1.5px solid var(--gold);border-bottom:1.5px solid var(--gold);transform:rotate(-45deg);transition:transform .18s}
+.admin-fold[open]>summary::before{transform:rotate(45deg) translate(-2px,-2px)}
+.admin-fold[open]>summary{border-bottom:1px solid var(--line);background:var(--goldbg)}
+.fold-count{margin-left:auto;color:var(--mute);font:400 12px Inter,sans-serif;white-space:nowrap}
+.fold-body{padding:0 14px 10px;max-height:min(55vh,460px);overflow:auto;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
+.fold-body .item:last-child{border-bottom:0}
+.group-tools{display:flex;justify-content:flex-end;gap:8px;padding:10px 0 6px}
+.admin-card-fold{margin-top:22px;padding:0}
+.admin-card-fold>summary{font:500 26px "Cormorant Garamond",Georgia,serif;padding:18px 22px}
+.admin-card-fold>.admin-card-body{padding:20px 22px 22px}
+.admin-card-fold .admin-fold{margin:0 0 10px}
+.rw-editor-group{display:grid;gap:12px;padding:14px}
+.rw-editor-group label{letter-spacing:.04em;text-transform:none;font-size:12px}
+.rw-editor-group input,.rw-editor-group textarea{width:100%}
+.rw-editor-group textarea{min-height:100px;font:400 16px/1.6 Inter,sans-serif}
+.rw-editor-group .row{margin:0}
+.rw-editor-group h4{margin:4px 0 0;color:var(--gold);font-size:14px;font-weight:500}
+.rw-editor-actions{margin-top:18px}
+.rw-note{font-size:13px;color:var(--mute);margin:0 0 12px}
+.rw-blk p,.rw-card p,.rw-foot p{white-space:pre-line;overflow-wrap:anywhere}
+.btn:disabled{opacity:.38;cursor:default;pointer-events:none}
+.site-foot{text-align:center;border-top:1px solid var(--line);padding:24px 16px 32px;color:var(--mute);font:500 16px/1.4 "Cormorant Garamond",Georgia,serif;letter-spacing:.03em}
+.site-foot strong{color:var(--gold);font-weight:600}
+@media(max-width:760px){header nav{flex-wrap:wrap;justify-content:flex-end}.install-btn{margin-right:5px;padding:7px 11px;font-size:12px;min-height:34px}.install-btn svg{width:14px;height:14px}.cursor-btn{min-height:34px;padding:6px 10px}.admin-card-fold>summary{padding:15px 16px}.admin-card-fold>.admin-card-body{padding:16px}.fold-body{max-height:48vh}}
+@media(max-width:480px){header nav{justify-content:flex-start;width:100%;margin-left:0}.install-btn{margin-right:8px}.cursor-btn{margin-left:auto}}
+@media(prefers-reduced-motion:reduce){.admin-fold summary::before{transition:none}}
 </style>
 </head>
 <body>
@@ -177,7 +225,9 @@ img,svg,video,canvas{max-width:100%;height:auto}
     <span>Alkitab <b>Melayu</b></span>
   </div>
   <nav>
+    <button type="button" class="btn install-btn" id="install-app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 15v5h14v-5"/></svg>Install App</button>
     <a href="#baca" id="n-baca">Baca</a><a href="#riwayat" id="n-riwayat">Riwayat</a><a href="#admin" id="n-admin">Admin</a>
+    <button type="button" class="btn cursor-btn" id="cursor-mode" aria-label="Kursor biasa" title="Kursor biasa" aria-pressed="false">✝</button>
     <a id="out" class="hide">Keluar</a><a id="theme" title="Tema" style="padding:8px 12px">◐</a>
   </nav>
 </header>
@@ -214,45 +264,45 @@ img,svg,video,canvas{max-width:100%;height:auto}
   </section>
 
 <section id="v-riwayat" class="hide">
-  <div class="hero"><h1>Riwayat</h1><p>Kisah di sebalik Alkitab Melayu</p><div class="orn"></div></div>
+  <div class="hero"><h1 data-rw-field="heroTitle">Riwayat</h1><p data-rw-field="heroSubtitle">Kisah di sebalik Alkitab Melayu</p><div class="orn"></div></div>
 
   <div class="rw">
     <article class="rw-blk">
       <span class="rw-no">I</span>
-      <h2>Misi</h2>
-      <p>Menghimpun dan memelihara terjemahan Alkitab dalam bahasa Melayu merentas abad ke-17 hingga ke-20 di satu tempat, supaya setiap versi dapat dibaca, dibandingkan dan dirujuk dengan mudah oleh sesiapa sahaja.</p>
+      <h2 data-rw-field="missionTitle">Misi</h2>
+      <p data-rw-field="missionText">Menghimpun dan memelihara terjemahan Alkitab dalam bahasa Melayu merentas abad ke-17 hingga ke-20 di satu tempat, supaya setiap versi dapat dibaca, dibandingkan dan dirujuk dengan mudah oleh sesiapa sahaja.</p>
     </article>
     <article class="rw-blk">
       <span class="rw-no">II</span>
-      <h2>Inspirasi</h2>
-      <p>Bahasa Melayu telah melalui pelbagai wajah. Setiap penterjemah, dari zaman ke zaman, memilih kata, ejaan dan nada yang berbeza untuk menyampaikan teks yang sama. Alkitab Melayu lahir daripada rasa kagum terhadap kerja penterjemahan itu, dan keinginan untuk melihat versi-versi tersebut duduk bersebelahan, ayat demi ayat.</p>
+      <h2 data-rw-field="inspirationTitle">Inspirasi</h2>
+      <p data-rw-field="inspirationText">Bahasa Melayu telah melalui pelbagai wajah. Setiap penterjemah, dari zaman ke zaman, memilih kata, ejaan dan nada yang berbeza untuk menyampaikan teks yang sama. Alkitab Melayu lahir daripada rasa kagum terhadap kerja penterjemahan itu, dan keinginan untuk melihat versi-versi tersebut duduk bersebelahan, ayat demi ayat.</p>
     </article>
     <article class="rw-blk">
       <span class="rw-no">III</span>
-      <h2>Harapan</h2>
-      <p>Semoga laman ini menjadi pintu masuk bagi pelajar, pengkaji bahasa dan sejarah, pencinta manuskrip lama, serta pembaca biasa. Harapan saya, koleksi ini terus bertambah: lebih banyak terjemahan, lebih banyak kitab, dan lebih banyak pembetulan daripada anda.</p>
+      <h2 data-rw-field="hopeTitle">Harapan</h2>
+      <p data-rw-field="hopeText">Semoga laman ini menjadi pintu masuk bagi pelajar, pengkaji bahasa dan sejarah, pencinta manuskrip lama, serta pembaca biasa. Harapan saya, koleksi ini terus bertambah: lebih banyak terjemahan, lebih banyak kitab, dan lebih banyak pembetulan daripada anda.</p>
     </article>
   </div>
 
-  <h2 class="rw-h">Ciri-ciri Utama</h2>
+  <h2 class="rw-h" data-rw-field="featuresTitle">Ciri-ciri Utama</h2>
   <div class="rw-grid">
-    <div class="rw-card"><h3>Pancapustaka</h3><p>Bandingkan hingga empat terjemahan bagi satu fasal secara serentak, ayat demi ayat.</p></div>
-    <div class="rw-card"><h3>Lembaran Cetakan</h3><p>Baca dalam susun atur seperti kitab bercetak. Pilih Sefasal, Dwilajur dan Nirhad mengikut selera anda.</p></div>
-    <div class="rw-card"><h3>Nama Kitab Setiap Versi</h3><p>Pilih kitab mengikut nama sejagat, dan setiap terjemahan memaparkan nama kitabnya sendiri.</p></div>
-    <div class="rw-card"><h3>Tapis Mengikut Abad</h3><p>Terokai terjemahan dari abad ke-17 hingga ke-21 untuk melihat bagaimana bahasa berubah.</p></div>
-    <div class="rw-card"><h3>Dokumen Cetakan</h3><p>Penyelenggara boleh menjana dokumen Word bersusun atur kitab, siap untuk disunting dan dicetak.</p></div>
-    <div class="rw-card"><h3>Gelap, Cerah &amp; Semua Skrin</h3><p>Tema gelap atau cerah, dan paparan yang sesuai pada telefon, tablet mahupun komputer.</p></div>
+    <div class="rw-card"><h3 data-rw-field="feature1Title">Pancapustaka</h3><p data-rw-field="feature1Text">Bandingkan hingga empat terjemahan bagi satu fasal secara serentak, ayat demi ayat.</p></div>
+    <div class="rw-card"><h3 data-rw-field="feature2Title">Lembaran Cetakan</h3><p data-rw-field="feature2Text">Baca dalam susun atur seperti kitab bercetak. Pilih Sefasal, Dwilajur dan Nirhad mengikut selera anda.</p></div>
+    <div class="rw-card"><h3 data-rw-field="feature3Title">Nama Kitab Setiap Versi</h3><p data-rw-field="feature3Text">Pilih kitab mengikut nama sejagat, dan setiap terjemahan memaparkan nama kitabnya sendiri.</p></div>
+    <div class="rw-card"><h3 data-rw-field="feature4Title">Tapis Mengikut Abad</h3><p data-rw-field="feature4Text">Terokai terjemahan dari abad ke-17 hingga ke-21 untuk melihat bagaimana bahasa berubah.</p></div>
+    <div class="rw-card"><h3 data-rw-field="feature5Title">Dokumen Cetakan</h3><p data-rw-field="feature5Text">Penyelenggara boleh menjana dokumen Word bersusun atur kitab, siap untuk disunting dan dicetak.</p></div>
+    <div class="rw-card"><h3 data-rw-field="feature6Title">Gelap, Cerah &amp; Semua Skrin</h3><p data-rw-field="feature6Text">Tema gelap atau cerah, dan paparan yang sesuai pada telefon, tablet mahupun komputer.</p></div>
   </div>
 
   <footer class="rw-foot">
-    <h3>Hubungi</h3>
-    <p>Ada cadangan, pembetulan ejaan atau terjemahan yang ingin disumbangkan? Hubungi saya melalui:</p>
+    <h3 data-rw-field="contactTitle">Hubungi</h3>
+    <p data-rw-field="contactText">Ada cadangan, pembetulan ejaan atau terjemahan yang ingin disumbangkan? Hubungi saya melalui:</p>
     <div class="rw-ct">
       <a href="https://www.threads.com/@hnnaufal_.330" target="_blank" rel="noopener noreferrer" aria-label="Threads"><span class="ic"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M6.321 6.016c-.27-.18-1.166-.802-1.166-.802.756-1.081 1.753-1.502 3.132-1.502.975 0 1.803.327 2.394.948s.928 1.509 1.005 2.644q.492.207.905.484c1.109.745 1.719 1.86 1.719 3.137 0 2.716-2.226 5.075-6.256 5.075C4.594 16 1 13.987 1 7.994 1 2.034 4.482 0 8.044 0 9.69 0 13.55.243 15 5.036l-1.36.353C12.516 1.974 10.163 1.43 8.006 1.43c-3.565 0-5.582 2.171-5.582 6.79 0 4.143 2.254 6.343 5.63 6.343 2.777 0 4.847-1.443 4.847-3.556 0-1.438-1.208-2.127-1.27-2.127-.236 1.234-.868 3.31-3.644 3.31-1.618 0-3.013-1.118-3.013-2.582 0-2.09 1.984-2.847 3.55-2.847.586 0 1.294.04 1.663.114 0-.637-.54-1.728-1.9-1.728-1.25 0-1.566.405-1.967.868ZM8.716 8.19c-2.04 0-2.304.87-2.304 1.416 0 .878 1.043 1.168 1.6 1.168 1.02 0 2.067-.282 2.232-2.423a6.2 6.2 0 0 0-1.528-.161"/></svg></span>Threads</a>
       <a href="https://github.com/Ariel0607-ceh" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><span class="ic"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg></span>GitHub</a>
       <a href="https://wa.me/qr/GDYZ2XQO7XYHP1" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></span>WhatsApp</a>
     </div>
-    <small>Alkitab Melayu &middot; Riwayat</small>
+    <small data-rw-field="footerText">Alkitab Melayu &middot; Riwayat</small>
   </footer>
 </section>
 <section id="v-login" class="hide">
@@ -284,12 +334,15 @@ img,svg,video,canvas{max-width:100%;height:auto}
       <div class="row"><div><label>Teks ayat</label><textarea id="aText" placeholder="Taip ayat di sini…"></textarea></div></div>
       <div class="row"><div><label style="display:flex;align-items:center;gap:10px;cursor:pointer;text-transform:none;letter-spacing:0;font-size:14px;color:var(--ink)"><input type="checkbox" id="aPara" style="width:auto;padding:0;accent-color:var(--gold)"> ¶ Perenggan baharu bermula di ayat ini</label></div></div>
       <div class="bar"><button class="btn gold" id="aSave">Simpan &amp; seterusnya</button><span style="color:var(--mute);font-size:12px">Ctrl + Enter</span></div>
-      <h3 style="margin-top:28px" id="aHead">Ayat dalam fasal ini</h3>
-      <div id="aList"></div>
+      <details class="admin-fold" id="verse-fold">
+        <summary><span id="aHead">Ayat dalam fasal ini</span><span class="fold-count" id="aCount">0 ayat</span></summary>
+        <div class="fold-body" id="aList"></div>
+      </details>
     </div>
   </div>
-  <div class="card" style="margin-top:22px">
-    <h3>Kitab &amp; kategori</h3>
+  <details class="card admin-card-fold admin-fold" open>
+    <summary>Kitab &amp; kategori</summary>
+    <div class="admin-card-body">
     <div class="grid2" style="margin-top:0;grid-template-columns:1fr 1.4fr">
       <div>
         <div class="row r2"><div><label>Nama Inggeris (universal)</label><input id="bEn" placeholder="Genesis"></div><div><label>Nama Melayu (lalai)</label><input id="bName" placeholder="Kejadian"></div></div>
@@ -301,7 +354,18 @@ img,svg,video,canvas{max-width:100%;height:auto}
       </div>
       <div id="bList"></div>
     </div>
-  </div>
+    </div>
+  </details>
+  <details class="card admin-card-fold admin-fold" id="riwayat-editor">
+    <summary>Sunting Riwayat</summary>
+    <div class="admin-card-body">
+      <p class="rw-note">Sunting kandungan yang dipaparkan pada halaman Riwayat.</p>
+      <form id="rw-form">
+        <div id="rw-fields"></div>
+        <div class="bar rw-editor-actions"><button type="submit" class="btn gold" id="rw-save">Simpan perubahan</button><button type="button" class="btn" id="rw-reset">Batal perubahan</button><span id="rw-status" class="rw-note" role="status"></span></div>
+      </form>
+    </div>
+  </details>
   <div class="card" style="margin-top:22px">
     <h3>Eksport Word (susun atur cetakan)</h3>
     <p style="color:var(--mute);margin:0 0 14px;font-size:13px">Pilih terjemahan dan tekan butang. Ayat dan nama kitab dimasukkan ke dalam templat Word anda; gaya, lajur dan reka letak tidak diubah. Mulakan ayat dengan <b>¶</b> untuk perenggan baharu.</p>
@@ -313,10 +377,12 @@ img,svg,video,canvas{max-width:100%;height:auto}
   </div>
 </section>
 </main>
+<footer class="site-foot">Diselenggarakan Oleh <strong>Si Pusak Puteh</strong></footer>
 <div id="toast"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="/docx-fill.js"></script>
+<script src="/site-ui.js"></script>
 <script>const OT="GEN|Kejadian|50,EXO|Keluaran|40,LEV|Imamat|27,NUM|Bilangan|36,DEU|Ulangan|34,JOS|Yosua|24,JDG|Hakim-hakim|21,RUT|Rut|4,1SA|1 Samuel|31,2SA|2 Samuel|24,1KI|1 Raja-raja|22,2KI|2 Raja-raja|25,1CH|1 Tawarikh|29,2CH|2 Tawarikh|36,EZR|Ezra|10,NEH|Nehemia|13,EST|Ester|10,JOB|Ayub|42,PSA|Mazmur|150,PRO|Amsal|31,ECC|Pengkhotbah|12,SNG|Kidung Agung|8,ISA|Yesaya|66,JER|Yeremia|52,LAM|Ratapan|5,EZK|Yehezkiel|48,DAN|Daniel|12,HOS|Hosea|14,JOL|Yoel|3,AMO|Amos|9,OBA|Obaja|1,JON|Yunus|4,MIC|Mikha|7,NAM|Nahum|3,HAB|Habakuk|3,ZEP|Zefanya|3,HAG|Hagai|2,ZEC|Zakharia|14,MAL|Maleakhi|4";
 const NT="MAT|Matius|28,MRK|Markus|16,LUK|Lukas|24,JHN|Yohanes|21,ACT|Kisah Para Rasul|28,ROM|Roma|16,1CO|1 Korintus|16,2CO|2 Korintus|13,GAL|Galatia|6,EPH|Efesus|6,PHP|Filipi|4,COL|Kolose|4,1TH|1 Tesalonika|5,2TH|2 Tesalonika|3,1TI|1 Timotius|6,2TI|2 Timotius|4,TIT|Titus|3,PHM|Filemon|1,HEB|Ibrani|13,JAS|Yakobus|5,1PE|1 Petrus|5,2PE|2 Petrus|3,1JN|1 Yohanes|5,2JN|2 Yohanes|1,3JN|3 Yohanes|1,JUD|Yudas|1,REV|Wahyu|22";
 const DC="TOB|Tobit|14,JDT|Yudit|16,WIS|Kebijaksanaan Salomo|19,SIR|Putra Sirakh|51,BAR|Barukh|6,1MA|1 Makabe|16,2MA|2 Makabe|15";
@@ -360,9 +426,12 @@ async function renderReader(){
  if(!vs.length)h+=`<div class="empty">Belum ada ayat untuk fasal ini.</div>`;
  else{h+=`<div style="--n:${sel.length}"><div class="vhead" style="--n:${sel.length}"><span></span>${sel.map(t=>`<span>${esc(t.name)}<small>${esc(t.translator||"")}</small><em class="bkn">${esc(bkName(t.id,u.b))}</em></span>`).join("")}</div>`;
   h+=vs.map(v=>`<div class="vrow" style="--n:${sel.length}"><div class="vn">${v}</div>${sel.map(t=>{const x=S.v[vk(t.id,u.b,u.c,v)];return `<div class="vt ${x?"":"none"}"><span class="lbl">${esc(t.name)} · ${esc(bkName(t.id,u.b))}</span>${x?esc(x.replace(/^¶\s*/,"")):"—"}</div>`}).join("")}</div>`).join("")+`</div>`}
- h+=`<div class="pager"><button class="btn" id="prev">← Prafasal</button><button class="btn" id="next">Pascafasal →</button></div>`;
+ h+=pager(false);
  R.innerHTML=h;$("prev").onclick=()=>step(-1);$("next").onclick=()=>step(1);
 }
+function pager(wholeBook){const u=S.ui,i=BOOKS.findIndex(b=>b.c===u.b),first=wholeBook||u.c===1,last=wholeBook||u.c===BOOKS[i].ch;
+ const prev=first?"Prapustaka":"Prafasal",next=last?"Pascapustaka":"Pascafasal";
+ return `<div class="pager"><button class="btn" id="prev" ${first&&i===0?"disabled":""}>← ${prev}</button><button class="btn" id="next" ${last&&i===BOOKS.length-1?"disabled":""}>${next} →</button></div>`}
 function step(d){const u=S.ui,i=BOOKS.findIndex(b=>b.c===u.b);if(u.mode!=="parallel"&&!u.one&&u.sel.length===1){u.b=BOOKS[Math.min(BOOKS.length-1,Math.max(0,i+d))].c;u.c=1;save();renderReader();scrollTo(0,0);return}let c=u.c+d,bi=i;
  if(c<1){bi=Math.max(0,i-1);c=bi===i?1:BOOKS[bi].ch}else if(c>BOOKS[i].ch){bi=Math.min(BOOKS.length-1,i+1);c=bi===i?BOOKS[i].ch:1}
  u.b=BOOKS[bi].c;u.c=c;save();renderReader();scrollTo(0,0)}
@@ -382,8 +451,10 @@ async function renderAdmin(){
 }
 async function renderList(){
  const t=$("aTr").value,b=$("aBook").value,c=+$("aCh").value||1;if(t)try{await getVerses([t],b,c)}catch(e){}
+ if(t!==$("aTr").value||b!==$("aBook").value||c!==( +$("aCh").value||1))return;
  $("aHead").textContent=`Ayat dalam ${bn(BK[b])} ${c}`;
  const rows=Object.keys(S.v).map(k=>k.split("|")).filter(p=>p[0]===t&&p[1]===b&&+p[2]===c).map(p=>+p[3]).sort((x,y)=>x-y);
+ $("aCount").textContent=`${rows.length} ayat`;
  $("aList").innerHTML=rows.map(v=>`<div class="item"><div><small>Ayat ${v}</small><p>${esc(S.v[vk(t,b,c,v)])}</p></div><div class="acts"><button class="btn sm" data-edit="${v}">Ubah</button><button class="btn sm del" data-rm="${v}">Padam</button></div></div>`).join("")||`<small style="color:var(--mute)">Belum ada ayat.</small>`;
 }
 function fillText(){const x=S.v[vk($("aTr").value,$("aBook").value,+$("aCh").value,+$("aV").value)]||"",p=x.startsWith("¶");$("aPara").checked=p;$("aText").value=p?x.replace(/^¶\s*/,""):x}
@@ -421,7 +492,8 @@ function resetB(){bEdit=null;["bName","bEn","bCode"].forEach(i=>$(i).value="");$
 $("tYear").oninput=()=>{const c=cenOf($("tYear").value);if(c>=17&&c<=21)$("tCen").value=String(c)};
 $("tCancel").onclick=resetT;$("bCancel").onclick=resetB;
 function renderBooks(){const kg=$("bGrp").value;$("bGrp").innerHTML=S.groups.map(g=>`<option>${esc(g)}</option>`).join("");if(S.groups.includes(kg))$("bGrp").value=kg;
- $("bList").innerHTML=GROUPS.map(([g,bs])=>`<div class="item" style="border-bottom-color:var(--gold)"><div><p style="font-size:22px;color:var(--gold)">${esc(g)}</p><small>${bs.length} kitab</small></div><div class="acts"><button class="btn sm" data-gen="${esc(g)}">Ubah</button><button class="btn sm del" data-gdel="${esc(g)}">Padam</button></div></div>`+bs.map(b=>`<div class="item"><div><p>${esc(bn(b))}</p><small>${esc(b.n)} · ${esc(b.c)} · ${b.ch} fasal</small></div><div class="acts"><button class="btn sm" data-up="${esc(b.c)}">↑</button><button class="btn sm" data-dn="${esc(b.c)}">↓</button><button class="btn sm" data-bed="${esc(b.c)}">Ubah</button><button class="btn sm del" data-bdel="${esc(b.c)}">Padam</button></div></div>`).join("")).join("")}
+ const opened=new Set([...$("bList").querySelectorAll("details[open]")].map(el=>el.dataset.group));
+ $("bList").innerHTML=GROUPS.map(([g,bs])=>`<details class="admin-fold" data-group="${esc(g)}" ${opened.has(g)?"open":""}><summary><span>${esc(g)}</span><span class="fold-count">${bs.length} kitab</span></summary><div class="fold-body"><div class="group-tools"><button class="btn sm" data-gen="${esc(g)}">Ubah kategori</button><button class="btn sm del" data-gdel="${esc(g)}">Padam kategori</button></div>`+bs.map(b=>`<div class="item"><div><p>${esc(bn(b))}</p><small>${esc(b.n)} · ${esc(b.c)} · ${b.ch} fasal</small></div><div class="acts"><button class="btn sm" data-up="${esc(b.c)}">↑</button><button class="btn sm" data-dn="${esc(b.c)}">↓</button><button class="btn sm" data-bed="${esc(b.c)}">Ubah</button><button class="btn sm del" data-bdel="${esc(b.c)}">Padam</button></div></div>`).join("")+`</div></details>`).join("")}
 $("bAdd").onclick=async()=>{const n=$("bName").value.trim(),c=$("bCode").value.trim().toUpperCase().replace(/[|\s]/g,""),ch=Math.max(1,+$("bCh").value||1),g=$("bGrp").value;
  if(!n||!c||!g)return toast("Nama, kod dan kategori diperlukan");
  const was=bEdit;try{await op({op:"book",old:was,c,n,ch,g,en:$("bEn").value.trim()})}catch(e){return toast(e.message)}
@@ -478,8 +550,7 @@ async function renderPrint(t){const u=S.ui,R=$("reading");R.innerHTML='<div clas
  let rows;try{rows=await api(`/api/export?tid=${encodeURIComponent(t.id)}&book=${encodeURIComponent(u.b)}`)}catch(e){return R.innerHTML='<div class="empty">'+esc(e.message)+'</div>'}
  const has=rows.some(r=>!u.one||+r.ch===+u.c);
  const body=has?BibleLayout.html(rows,{chapter:u.one?u.c:0}):'<p class="pv first"><span class="vn">1</span>No Translation Available</p>';
- const nav=u.one?["Prafasal","Pascafasal"]:["Prapustaka","Pascapustaka"];
- R.innerHTML=`<div class="paper"><h2 class="ptitle">${esc(bkName(t.id,u.b))}</h2><div class="pcols${u.twoCol?"":" onecol"}${u.hy?"":" nohy"}">${body}</div></div><div class="pager"><button class="btn" id="prev">← ${nav[0]}</button><button class="btn" id="next">${nav[1]} →</button></div>`;
+ R.innerHTML=`<div class="paper"><h2 class="ptitle">${esc(bkName(t.id,u.b))}</h2><div class="pcols${u.twoCol?"":" onecol"}${u.hy?"":" nohy"}">${body}</div></div>${pager(!u.one)}`;
  $("prev").onclick=()=>step(-1);$("next").onclick=()=>step(1);
  if(!u.one&&u.c>1){const el=$("pc-"+u.c);if(el)el.scrollIntoView({block:"start"})}}
 

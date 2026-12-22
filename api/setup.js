@@ -14,6 +14,7 @@ export default async function handler(req, res) {
       sql`create table if not exists verses(tid text references translations(id) on delete cascade, book text references books(code) on update cascade on delete cascade, ch int, v int, text text not null, primary key(tid,book,ch,v))`,
       sql`alter table books add column if not exists name_en text`,
       sql`create table if not exists book_names(tid text references translations(id) on delete cascade, book text references books(code) on update cascade on delete cascade, name text not null, primary key(tid,book))`,
+      sql`create table if not exists riwayat_content(id int primary key, content jsonb not null default '{}'::jsonb)`,
     ]);
     const rows = G.flatMap(([g, s]) => s.split(",").map((x) => { const [c, n, ch] = x.split("|"); return [c, n, +ch, g]; }));
     await sql`insert into groups(name,pos) select * from unnest(${G.map((g) => g[0])}::text[], ${G.map((_, i) => i)}::int[]) on conflict do nothing`;
