@@ -42,6 +42,27 @@
       </li>
     </ol>`;
 
+  const androidInstallGuide = `
+    <p class="install-intro">Jika prompt pemasangan tidak muncul, ikuti langkah berikut pada telefon Android anda.</p>
+    <ol class="install-steps" role="list">
+      <li>
+        <span class="install-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M4.2 7.5 9 10m6-.1 4.3 7.4M10.2 15 6.5 18.9"/></svg></span>
+        <div><strong>1. Buka laman dalam Chrome</strong><small>Layari Alkitab Melayu menggunakan Google Chrome pada telefon Android.</small></div>
+      </li>
+      <li>
+        <span class="install-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></span>
+        <div><strong>2. Tekan menu tiga titik (⋮)</strong><small>Ikon menu biasanya terletak di sebelah bar alamat Chrome.</small></div>
+      </li>
+      <li>
+        <span class="install-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 7v10m-5-5h10"/></svg></span>
+        <div><strong>3. Pilih Install app</strong><small>Nama pilihan juga mungkin <b>Install and create shortcut</b> atau <b>Add to Home screen</b>.</small></div>
+      </li>
+      <li>
+        <span class="install-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></span>
+        <div><strong>4. Tekan Install (Pasang)</strong><small>Sahkan pemasangan. Ikon Alkitab Melayu akan muncul dalam senarai aplikasi atau pada Home Screen.</small></div>
+      </li>
+    </ol>`;
+
   function showInstallHelp() {
     const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
       (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
@@ -58,8 +79,9 @@
     }
     dialog.className = "box install-box";
     dialog.setAttribute("aria-labelledby", "install-title");
-    dialog.innerHTML = `<h3 id="install-title">${ios ? "Pasang Alkitab Melayu" : "Install App"}</h3>${ios ? iosInstallGuide : "<p></p>"}<form method="dialog" class="bar" style="justify-content:flex-end"><button class="btn gold">Tutup</button></form>`;
-    if (!ios) dialog.querySelector("p").textContent = message;
+    const guide = ios ? iosInstallGuide : android ? androidInstallGuide : null;
+    dialog.innerHTML = `<h3 id="install-title">${guide ? "Pasang Alkitab Melayu" : "Install App"}</h3>${guide || "<p></p>"}<form method="dialog" class="bar" style="justify-content:flex-end"><button class="btn gold">Tutup</button></form>`;
+    if (!guide) dialog.querySelector("p").textContent = message;
     dialog.addEventListener("close", () => dialog.remove());
     document.body.append(dialog);
     dialog.showModal();
