@@ -1,6 +1,6 @@
 import { createHmac, randomUUID } from "node:crypto";
 import { sql, isAdmin } from "./_lib.js";
-import { validateId, validateGlossary, validateHistory, validateTranslationId, validateComment, commentPage, PAGE_SIZE } from "../lib/ruangan.js";
+import { validateId, validateGlossary, validateHistory, validateTranslationId, validateComment, commentPage, PAGE_SIZE, ADMIN_NAME } from "../lib/ruangan.js";
 import { ruanganSchema } from "../lib/ruangan-schema.js";
 
 const sections = new Set(["glossary", "history", "wacana"]);
@@ -26,10 +26,10 @@ async function withTable(section, action) {
 async function readSection(section, page) {
   if (section === "glossary") return sql`select id, word, meaning from khazanah_kata order by normalized`;
   if (section === "history") return sql`select tid, title, body from tawarikh order by tid`;
-  const roots = await sql`select id, parent_id, guest_name, body, is_admin, created_at from wacana_posts where parent_id is null order by created_at desc, id desc limit ${PAGE_SIZE + 1} offset ${commentPage(page) * PAGE_SIZE}`;
+  const roots = await sql`select id, parent_id, case when is_admin then ${ADMIN_NAME} else guest_name end as guest_name, body, is_admin, created_at from wacana_posts where parent_id is null order by created_at desc, id desc limit ${PAGE_SIZE + 1} offset ${commentPage(page) * PAGE_SIZE}`;
   const threads = roots.slice(0, PAGE_SIZE);
   if (!threads.length) return { posts: [], hasMore: false };
-  const replies = await sql`select id, parent_id, guest_name, body, is_admin, created_at from wacana_posts where parent_id = any(${threads.map(row => row.id)}::text[]) order by created_at, id`;
+  const replies = await sql`select id, parent_id, case when is_admin then ${ADMIN_NAME} else guest_name end as guest_name, body, is_admin, created_at from wacana_posts where parent_id = any(${threads.map(row => row.id)}::text[]) order by created_at, id`;
   return { posts: [...threads, ...replies], hasMore: roots.length > PAGE_SIZE };
 }
 
@@ -56,13 +56,13 @@ async function writeSection(op, body, req) {
   } else if (op === "deleteHistory") {
     await sql`delete from tawarikh where tid=${validateTranslationId(body.tid)}`;
   } else if (op === "addComment") {
-    const { name, body: comment, parentId } = validateComment(body);
+    const adminAuthor = isAdmin(req);
+    const { name, body: comment, parentId } = validateComment(body, adminAuthor);
     if (parentId) {
       const parent = await sql`select id from wacana_posts where id=${parentId} and parent_id is null`;
       if (!parent.length) throw Error("Perbincangan ini tidak lagi tersedia.");
     }
     const visitor = visitorHash(req);
-    const adminAuthor = isAdmin(req);
     const [, rows] = await sql.transaction([
       sql`select pg_advisory_xact_lock(hashtextextended(${visitor}, 0))`,
       sql`insert into wacana_posts(id,parent_id,guest_name,body,visitor_hash,is_admin)

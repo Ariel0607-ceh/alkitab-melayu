@@ -14,6 +14,8 @@
 .section-field textarea{font:400 16px/1.6 Inter,sans-serif;min-height:112px}
 .discussion-compose .section-field:first-child{max-width:370px}
 .discussion-compose h3{margin:0 0 16px}
+.discussion-identity{display:flex;align-items:center;flex-wrap:wrap;gap:9px 12px;margin:0 0 16px}
+.discussion-identity-label{font-size:12px;color:var(--mute)}
 .reply-context{border-left:2px solid var(--gold);background:var(--goldbg);padding:9px 13px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;color:var(--gold)}
 .discussion-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 4px}
 .discussion-head h2{font:500 30px/1.2 "Cormorant Garamond",Georgia,serif;margin:0}

@@ -401,9 +401,9 @@ const Ruangan = (() => {
   el("discussion-more").addEventListener("click", () => loadDiscussion(false));
   el("discussion-form").addEventListener("submit", async event => {
     event.preventDefault();
-    const button = el("discussion-send"), name = el("guest-name").value.trim(), body = el("discussion-body").value.trim();
+    const button = el("discussion-send"), name = moderator ? null : el("guest-name").value.trim(), body = el("discussion-body").value.trim();
     if (button.disabled) return;
-    if (!name || !body) return status("discussion-status", "Nama tetamu dan komen diperlukan.", true);
+    if (!body || (!moderator && !name)) return status("discussion-status", moderator ? "Komen diperlukan." : "Nama tetamu dan komen diperlukan.", true);
     button.disabled = true;
     el("discussion-refresh").disabled = true;
     el("discussion-more").disabled = true;
@@ -436,7 +436,7 @@ const Ruangan = (() => {
       el("reply-label").textContent = `Balas kepada ${post.guest_name}`;
       el("reply-context").classList.remove("hide");
       el("discussion-send").textContent = "Hantar balasan";
-      el(el("guest-name").value.trim() ? "discussion-body" : "guest-name").focus();
+      el(moderator || el("guest-name").value.trim() ? "discussion-body" : "guest-name").focus();
     } else if (moderator && await ask(post.parent_id ? "Padam balasan ini?" : "Padam perbincangan ini dan semua balasannya?")) {
       try {
         await write("deleteComment", { id: post.id });
@@ -452,7 +452,10 @@ const Ruangan = (() => {
     page = nextPage;
     translations = tr;
     moderator = admin;
-    el("discussion-name-label").textContent = moderator ? "Nama admin (wajib)" : "Nama tetamu (wajib)";
+    el("discussion-guest-field").classList.toggle("hide", moderator);
+    el("discussion-admin-identity").classList.toggle("hide", !moderator);
+    el("guest-name").disabled = moderator;
+    el("guest-name").required = !moderator;
     hideTip();
     if (page === "baca") loadGlossary();
     if (page === "khazanah") loadGlossary(true);

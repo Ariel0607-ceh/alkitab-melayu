@@ -292,7 +292,8 @@ img,svg,video,canvas{max-width:100%;height:auto}
     <form class="card discussion-compose" id="discussion-form">
       <h3>Mulakan perbincangan</h3>
       <div class="reply-context hide" id="reply-context"><span id="reply-label"></span><button type="button" class="btn sm" id="reply-cancel">Batal balasan</button></div>
-      <div class="section-field"><label for="guest-name" id="discussion-name-label">Nama tetamu (wajib)</label><input id="guest-name" name="guestName" required maxlength="60" placeholder="Nama paparan anda" autocomplete="nickname"></div>
+      <div class="section-field" id="discussion-guest-field"><label for="guest-name">Nama tetamu (wajib)</label><input id="guest-name" name="guestName" required maxlength="60" placeholder="Nama paparan anda" autocomplete="nickname"></div>
+      <div class="discussion-identity hide" id="discussion-admin-identity"><span class="discussion-identity-label">Hantar sebagai</span><span class="discussion-name admin-author">Si Pusak Puteh</span><span class="discussion-admin-badge">Admin</span></div>
       <div class="section-field"><label for="discussion-body">Komen (wajib)</label><textarea id="discussion-body" required maxlength="2000" placeholder="Kongsikan pandangan atau soalan anda…"></textarea></div>
       <div class="bar"><button type="submit" class="btn gold" id="discussion-send">Hantar komen</button><span class="section-status" id="discussion-status" role="status"></span></div>
     </form>
