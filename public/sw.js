@@ -1,4 +1,4 @@
-const CACHE = "alkitab-melayu-shell-v18";
+const CACHE = "alkitab-melayu-shell-v19";
 const SHELL = ["/", "/AMLog.png", "/site-ui.js", "/ruangan.js", "/ruangan.css", "/docx-fill.js", "/cross-cursor.png", "/manifest.webmanifest", "/icon-192.png", "/icon-512.png", "/icon-180.png", "/icon-maskable-512.png", "/chrome-logo.svg"];
 
 self.addEventListener("install", event => {
