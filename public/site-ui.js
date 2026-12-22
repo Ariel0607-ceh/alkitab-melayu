@@ -28,9 +28,13 @@
     const message = ios
       ? "Buka laman ini dalam Safari. Tekan Kongsi (Share), pilih Add to Home Screen, hidupkan Open as Web App jika tersedia, kemudian tekan Add."
       : android
-        ? "Buka laman ini dalam Chrome. Tekan menu ⋮, pilih Install app atau Add to Home screen, kemudian sahkan pemasangan."
+        ? "Buka laman ini dalam Chrome. Tekan menu ⋮, pilih Install app atau Install and create shortcut, kemudian Install. Pada versi Chrome terdahulu, pilih Add to Home screen."
         : "Buka menu pelayar dan pilih Install app atau Install Alkitab Melayu. Pada iPhone atau iPad, gunakan Kongsi (Share) → Add to Home Screen.";
     const dialog = document.createElement("dialog");
+    if (typeof dialog.showModal !== "function") {
+      window.alert(message);
+      return;
+    }
     dialog.className = "box install-box";
     dialog.innerHTML = `<h3>Install App</h3><p></p><form method="dialog" class="bar" style="justify-content:flex-end"><button class="btn gold">Tutup</button></form>`;
     dialog.querySelector("p").textContent = message;
