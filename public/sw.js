@@ -1,5 +1,5 @@
-const CACHE = "alkitab-melayu-shell-v13";
-const SHELL = ["/", "/AMLog.png", "/site-ui.js", "/docx-fill.js", "/cross-cursor.png", "/manifest.webmanifest", "/icon-192.png", "/icon-512.png", "/icon-180.png", "/icon-maskable-512.png", "/chrome-logo.svg"];
+const CACHE = "alkitab-melayu-shell-v14";
+const SHELL = ["/", "/AMLog.png", "/site-ui.js", "/ruangan.js", "/ruangan.css", "/docx-fill.js", "/cross-cursor.png", "/manifest.webmanifest", "/icon-192.png", "/icon-512.png", "/icon-180.png", "/icon-maskable-512.png", "/chrome-logo.svg"];
 
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL)).then(() => self.skipWaiting()));

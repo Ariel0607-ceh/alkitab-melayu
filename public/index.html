@@ -9,6 +9,7 @@
 <link rel="icon" type="image/png" href="AMLog.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="stylesheet" href="/ruangan.css">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f5f0e6;--panel:#fffdf8;--ink:#1c1912;--mute:#7b705e;--line:#e2d8c3;--gold:#946e1f;--goldbg:rgba(148,110,31,.1);--sh:0 18px 50px -28px rgba(70,45,0,.45);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -227,17 +228,19 @@ img,svg,video,canvas{max-width:100%;height:auto}
 </style>
 </head>
 <body>
-<header>
+<header class="site-header">
   <div class="logo" style="display: flex; align-items: center; gap: 10px;">
     <img src="AMLog.png" alt="Logo" style="height: 32px; width: auto;">
     <span>Alkitab <b>Melayu</b></span>
   </div>
   <nav>
     <button type="button" class="btn install-btn" id="install-app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 15v5h14v-5"/></svg>Install App</button>
-    <a href="#baca" id="n-baca">Baca</a><a href="#riwayat" id="n-riwayat">Riwayat</a><a href="#admin" id="n-admin">Admin</a>
-    <button type="button" class="btn cursor-btn" id="cursor-mode" aria-label="Kursor Salib Emas" title="Kursor Salib Emas · Tukar ke kursor biasa" aria-pressed="true">✝</button>
-    <a id="out" class="hide">Keluar</a><a id="theme" title="Tema" style="padding:8px 12px">◐</a>
+    <a href="#baca" id="n-baca">Baca</a><a href="#khazanah" id="n-khazanah">Khazanah Kata</a><a href="#tawarikh" id="n-tawarikh">Tawarikh</a><a href="#wacana" id="n-wacana">Wacana</a><a href="#riwayat" id="n-riwayat">Riwayat</a><a href="#admin" id="n-admin">Admin</a>
   </nav>
+  <div class="header-tools">
+    <button type="button" class="btn cursor-btn" id="cursor-mode" aria-label="Kursor Salib Emas" title="Kursor Salib Emas · Tukar ke kursor biasa" aria-pressed="true">✝</button>
+    <button type="button" id="out" class="btn hide">Keluar</button><button type="button" id="theme" class="btn" title="Tema" aria-label="Tukar tema">◐</button>
+  </div>
 </header>
 <main>
   <section id="v-baca">
@@ -271,6 +274,34 @@ img,svg,video,canvas{max-width:100%;height:auto}
     <div class="reading" id="reading"></div>
   </section>
 
+<section id="v-khazanah" class="hide">
+  <div class="hero"><h1>Khazanah Kata</h1><p>Kenali makna kata dalam terjemahan Alkitab Melayu</p><div class="orn"></div></div>
+  <div class="ruangan">
+    <div class="card dictionary-toolbar"><div class="section-field"><label for="gloss-search">Cari kata atau maksud</label><input id="gloss-search" type="search" placeholder="Cari dalam glosari…"></div><span class="dictionary-count" id="gloss-count" role="status"></span></div>
+    <p class="section-status" id="gloss-status" role="status"></p>
+    <dl class="dictionary-list" id="gloss-list"></dl>
+  </div>
+</section>
+<section id="v-tawarikh" class="hide">
+  <div class="hero"><h1>Tawarikh</h1><p>Sejarah dan latar belakang terjemahan Alkitab Melayu</p><div class="orn"></div></div>
+  <div class="ruangan"><p class="section-status" id="history-status" role="status"></p><div class="history-list" id="history-list"></div></div>
+</section>
+<section id="v-wacana" class="hide">
+  <div class="hero"><h1>Wacana</h1><p>Ruang perbincangan dan pandangan para pembaca</p><div class="orn"></div></div>
+  <div class="ruangan">
+    <form class="card discussion-compose" id="discussion-form">
+      <h3>Mulakan perbincangan</h3>
+      <div class="reply-context hide" id="reply-context"><span id="reply-label"></span><button type="button" class="btn sm" id="reply-cancel">Batal balasan</button></div>
+      <div class="section-field"><label for="guest-name">Nama tetamu (wajib)</label><input id="guest-name" name="guestName" required maxlength="60" placeholder="Nama paparan anda" autocomplete="nickname"></div>
+      <div class="section-field"><label for="discussion-body">Komen (wajib)</label><textarea id="discussion-body" required maxlength="2000" placeholder="Kongsikan pandangan atau soalan anda…"></textarea></div>
+      <div class="bar"><button type="submit" class="btn gold" id="discussion-send">Hantar komen</button><span class="section-status" id="discussion-status" role="status"></span></div>
+    </form>
+    <div class="discussion-head"><h2>Perbincangan</h2><button type="button" class="btn sm" id="discussion-refresh">Segar semula</button></div>
+    <p class="section-status" id="discussion-list-status" role="status"></p>
+    <div class="discussion-list" id="discussion-list"></div>
+    <button type="button" class="btn load-more hide" id="discussion-more">Muat lagi</button>
+  </div>
+</section>
 <section id="v-riwayat" class="hide">
   <div class="hero"><h1 data-rw-field="heroTitle">Riwayat</h1><p data-rw-field="heroSubtitle">Kisah di sebalik Alkitab Melayu</p><div class="orn"></div></div>
 
@@ -374,6 +405,34 @@ img,svg,video,canvas{max-width:100%;height:auto}
       </form>
     </div>
   </details>
+  <details class="card admin-card-fold admin-fold" id="gloss-editor">
+    <summary>Sunting Khazanah Kata</summary>
+    <div class="admin-card-body">
+      <p class="section-note">Kata yang ditambah akan diserlahkan dalam teks bacaan, dengan maksud yang boleh dilihat oleh pembaca.</p>
+      <form id="gloss-form">
+        <div class="section-field"><label for="gloss-word">Kata atau frasa</label><input id="gloss-word" maxlength="100" required placeholder="cth. Iesus"></div>
+        <div class="section-field"><label for="gloss-meaning">Maksud</label><textarea id="gloss-meaning" maxlength="3000" required placeholder="Masukkan maksud kata…"></textarea></div>
+        <div class="bar"><button type="submit" class="btn gold" id="gloss-save">Tambah kata</button><button type="button" class="btn hide" id="gloss-cancel">Batal</button><span class="section-status" id="gloss-admin-status" role="status"></span></div>
+      </form>
+      <div id="gloss-admin-list" class="section-admin-list"></div>
+    </div>
+  </details>
+  <details class="card admin-card-fold admin-fold" id="history-editor">
+    <summary>Sunting Tawarikh</summary>
+    <div class="admin-card-body">
+      <p class="section-note">Pilih terjemahan dan tulis sejarah, latar belakang serta sumber rujukan dalam ruangan kandungan.</p>
+      <form id="history-form">
+        <div class="section-field"><label for="history-translation">Terjemahan</label><select id="history-translation" required></select></div>
+        <div class="section-field"><label for="history-title">Tajuk tambahan (pilihan)</label><input id="history-title" maxlength="160" placeholder="Tajuk sejarah terjemahan"></div>
+        <div class="section-field"><label for="history-body">Kandungan Tawarikh</label><textarea id="history-body" maxlength="20000" required placeholder="Tulis latar belakang dan sejarah terjemahan…"></textarea></div>
+        <div class="bar"><button type="submit" class="btn gold" id="history-save">Simpan Tawarikh</button><button type="button" class="btn del hide" id="history-delete">Padam Tawarikh</button><span class="section-status" id="history-admin-status" role="status"></span></div>
+      </form>
+    </div>
+  </details>
+  <details class="card admin-card-fold admin-fold">
+    <summary>Urus Wacana</summary>
+    <div class="admin-card-body"><p class="section-note">Buka halaman Wacana untuk menyemak perbincangan dan memadam komen yang perlu dibuang.</p><a class="btn" href="#wacana">Buka Wacana</a></div>
+  </details>
   <div class="card" style="margin-top:22px">
     <h3>Eksport Word (susun atur cetakan)</h3>
     <p style="color:var(--mute);margin:0 0 14px;font-size:13px">Pilih terjemahan dan tekan butang. Ayat dan nama kitab dimasukkan ke dalam templat Word anda; gaya, lajur dan reka letak tidak diubah. Mulakan ayat dengan <b>¶</b> untuk perenggan baharu.</p>
@@ -387,8 +446,10 @@ img,svg,video,canvas{max-width:100%;height:auto}
 </main>
 <footer class="site-foot">Diselenggarakan Oleh <strong>Si Pusak Puteh</strong></footer>
 <div id="toast"></div>
+<div class="gloss-tip hide" id="gloss-tip" role="tooltip"><strong id="gloss-tip-word"></strong><p id="gloss-tip-meaning"></p></div>
 
 <script src="/site-ui.js"></script>
+<script src="/ruangan.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="/docx-fill.js"></script>
 <script>const OT="GEN|Kejadian|50,EXO|Keluaran|40,LEV|Imamat|27,NUM|Bilangan|36,DEU|Ulangan|34,JOS|Yosua|24,JDG|Hakim-hakim|21,RUT|Rut|4,1SA|1 Samuel|31,2SA|2 Samuel|24,1KI|1 Raja-raja|22,2KI|2 Raja-raja|25,1CH|1 Tawarikh|29,2CH|2 Tawarikh|36,EZR|Ezra|10,NEH|Nehemia|13,EST|Ester|10,JOB|Ayub|42,PSA|Mazmur|150,PRO|Amsal|31,ECC|Pengkhotbah|12,SNG|Kidung Agung|8,ISA|Yesaya|66,JER|Yeremia|52,LAM|Ratapan|5,EZK|Yehezkiel|48,DAN|Daniel|12,HOS|Hosea|14,JOL|Yoel|3,AMO|Amos|9,OBA|Obaja|1,JON|Yunus|4,MIC|Mikha|7,NAM|Nahum|3,HAB|Habakuk|3,ZEP|Zefanya|3,HAG|Hagai|2,ZEC|Zakharia|14,MAL|Maleakhi|4";
@@ -417,7 +478,9 @@ function setTheme(t){document.documentElement.setAttribute("data-theme",t);lset(
 $("theme").onclick=()=>{const cur=document.documentElement.getAttribute("data-theme");setTheme(cur==="dark"?"light":"dark")};
 
 /* routing */
-function route(){const h=location.hash,a=h==="#admin",r=h==="#riwayat",lg=a&&!S.admin;$("v-baca").classList.toggle("hide",a||r);$("v-riwayat").classList.toggle("hide",!r);$("v-login").classList.toggle("hide",!lg);$("v-admin").classList.toggle("hide",!a||lg);$("n-baca").classList.toggle("on",!a&&!r);$("n-riwayat").classList.toggle("on",r);$("n-admin").classList.toggle("on",a);$("out").classList.toggle("hide",!S.admin);if(a){if(!lg)renderAdmin()}else if(!r)renderReader();scrollTo(0,0)}
+function route(){const pages=["baca","khazanah","tawarikh","wacana","riwayat","admin"],hash=location.hash.slice(1),page=pages.includes(hash)?hash:"baca",login=page==="admin"&&!S.admin;
+ pages.forEach(p=>{$("v-"+p).classList.toggle("hide",p!==page||login);$("n-"+p).classList.toggle("on",p===page)});$("v-login").classList.toggle("hide",!login);$("out").classList.toggle("hide",!S.admin);
+ Ruangan.route(page,S.tr,S.admin);if(page==="admin"&&!login)renderAdmin();else if(page==="baca")renderReader();scrollTo(0,0)}
 addEventListener("hashchange",route);
 
 /* reader */
@@ -435,7 +498,7 @@ async function renderReader(){
  else{h+=`<div style="--n:${sel.length}"><div class="vhead" style="--n:${sel.length}"><span></span>${sel.map(t=>`<span>${esc(t.name)}<small>${esc(t.translator||"")}</small><em class="bkn">${esc(bkName(t.id,u.b))}</em></span>`).join("")}</div>`;
   h+=vs.map(v=>`<div class="vrow" style="--n:${sel.length}"><div class="vn">${v}</div>${sel.map(t=>{const x=S.v[vk(t.id,u.b,u.c,v)];return `<div class="vt ${x?"":"none"}"><span class="lbl">${esc(t.name)} · ${esc(bkName(t.id,u.b))}</span>${x?esc(x.replace(/^¶\s*/,"")):"—"}</div>`}).join("")}</div>`).join("")+`</div>`}
  h+=pager(false);
- R.innerHTML=h;$("prev").onclick=()=>step(-1);$("next").onclick=()=>step(1);
+ R.innerHTML=h;Ruangan.highlight();$("prev").onclick=()=>step(-1);$("next").onclick=()=>step(1);
 }
 function pager(wholeBook){const u=S.ui,i=BOOKS.findIndex(b=>b.c===u.b),first=wholeBook||u.c===1,last=wholeBook||u.c===BOOKS[i].ch;
  const prev=first?"Prapustaka":"Prafasal",next=last?"Pascapustaka":"Pascafasal";
@@ -455,7 +518,7 @@ async function renderAdmin(){
  if(S.tr.some(t=>t.id===keepT))$("aTr").value=keepT;
  let kb=$("aBook").value;if(!BK[kb])kb=BK[S.ui.b]?S.ui.b:BOOKS[0].c;$("aBook").innerHTML=optBooks();$("aBook").value=kb;
  $("tList").innerHTML=S.tr.map(t=>`<div class="item"><div><p>${esc(t.name)}</p><small>${esc(t.translator||"—")}${t.year?" · "+esc(t.year):""} · Abad ${t.century} · ${t.cnt} ayat</small></div><div class="acts"><button class="btn sm" data-ed="${t.id}">Ubah</button><button class="btn sm del" data-del="${t.id}">Padam</button></div></div>`).join("")||`<small style="color:var(--mute)">Belum ada terjemahan.</small>`;
- renderList();renderBooks();ddSync();fillBN();fillX();
+ renderList();renderBooks();ddSync();fillBN();fillX();Ruangan.admin(S.tr);
 }
 async function renderList(){
  const t=$("aTr").value,b=$("aBook").value,c=+$("aCh").value||1;if(t)try{await getVerses([t],b,c)}catch(e){}
@@ -558,7 +621,7 @@ async function renderPrint(t){const u=S.ui,R=$("reading");R.innerHTML='<div clas
  let rows;try{rows=await api(`/api/export?tid=${encodeURIComponent(t.id)}&book=${encodeURIComponent(u.b)}`)}catch(e){return R.innerHTML='<div class="empty">'+esc(e.message)+'</div>'}
  const has=rows.some(r=>!u.one||+r.ch===+u.c);
  const body=has?BibleLayout.html(rows,{chapter:u.one?u.c:0}):'<p class="pv first"><span class="vn">1</span>No Translation Available</p>';
- R.innerHTML=`<div class="paper"><h2 class="ptitle">${esc(bkName(t.id,u.b))}</h2><div class="pcols${u.twoCol?"":" onecol"}${u.hy?"":" nohy"}">${body}</div></div>${pager(!u.one)}`;
+ R.innerHTML=`<div class="paper"><h2 class="ptitle">${esc(bkName(t.id,u.b))}</h2><div class="pcols${u.twoCol?"":" onecol"}${u.hy?"":" nohy"}">${body}</div></div>${pager(!u.one)}`;Ruangan.highlight();
  $("prev").onclick=()=>step(-1);$("next").onclick=()=>step(1);
  if(!u.one&&u.c>1){const el=$("pc-"+u.c);if(el)el.scrollIntoView({block:"start"})}}
 
