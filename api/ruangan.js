@@ -13,7 +13,7 @@ const operations = {
 async function withTable(section, action) {
   try { return await action(); }
   catch (error) {
-    if (error.code !== "42P01") throw error;
+    if (error.code !== "42P01" && !(section === "wacana" && error.code === "42703")) throw error;
     try { await sql.transaction(ruanganSchema(sql, section)); }
     catch (createError) {
       // Another request may have created the same table at the same time.
@@ -26,10 +26,10 @@ async function withTable(section, action) {
 async function readSection(section, page) {
   if (section === "glossary") return sql`select id, word, meaning from khazanah_kata order by normalized`;
   if (section === "history") return sql`select tid, title, body from tawarikh order by tid`;
-  const roots = await sql`select id, parent_id, guest_name, body, created_at from wacana_posts where parent_id is null order by created_at desc, id desc limit ${PAGE_SIZE + 1} offset ${commentPage(page) * PAGE_SIZE}`;
+  const roots = await sql`select id, parent_id, guest_name, body, is_admin, created_at from wacana_posts where parent_id is null order by created_at desc, id desc limit ${PAGE_SIZE + 1} offset ${commentPage(page) * PAGE_SIZE}`;
   const threads = roots.slice(0, PAGE_SIZE);
   if (!threads.length) return { posts: [], hasMore: false };
-  const replies = await sql`select id, parent_id, guest_name, body, created_at from wacana_posts where parent_id = any(${threads.map(row => row.id)}::text[]) order by created_at, id`;
+  const replies = await sql`select id, parent_id, guest_name, body, is_admin, created_at from wacana_posts where parent_id = any(${threads.map(row => row.id)}::text[]) order by created_at, id`;
   return { posts: [...threads, ...replies], hasMore: roots.length > PAGE_SIZE };
 }
 
@@ -62,13 +62,14 @@ async function writeSection(op, body, req) {
       if (!parent.length) throw Error("Perbincangan ini tidak lagi tersedia.");
     }
     const visitor = visitorHash(req);
+    const adminAuthor = isAdmin(req);
     const [, rows] = await sql.transaction([
       sql`select pg_advisory_xact_lock(hashtextextended(${visitor}, 0))`,
-      sql`insert into wacana_posts(id,parent_id,guest_name,body,visitor_hash)
-        select ${randomUUID()}, ${parentId}, ${name}, ${comment}, ${visitor}
+      sql`insert into wacana_posts(id,parent_id,guest_name,body,visitor_hash,is_admin)
+        select ${randomUUID()}, ${parentId}, ${name}, ${comment}, ${visitor}, ${adminAuthor}
         where not exists (select 1 from wacana_posts where visitor_hash=${visitor} and created_at > now() - interval '8 seconds')
         and (select count(*) from wacana_posts where visitor_hash=${visitor} and created_at > now() - interval '5 minutes') < 10
-        returning id, parent_id, guest_name, body, created_at`,
+        returning id, parent_id, guest_name, body, is_admin, created_at`,
     ]);
     if (!rows.length) {
       const error = Error("Tunggu sebentar sebelum menghantar komen lagi.");
@@ -87,7 +88,10 @@ export default async function handler(req, res) {
   if (req.method === "GET") {
     const section = String(req.query.section || "");
     if (!sections.has(section)) return res.status(400).json({ error: "Ruangan tidak sah." });
-    try { return res.json(await readSection(section, req.query.page)); }
+    try {
+      const read = () => readSection(section, req.query.page);
+      return res.json(await (section === "wacana" ? withTable(section, read) : read()));
+    }
     catch (error) {
       if (error.code === "42P01") return res.json(section === "wacana" ? { posts: [], hasMore: false } : []);
       return res.status(500).json({ error: "Ruangan tidak dapat dimuatkan." });

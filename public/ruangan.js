@@ -348,7 +348,8 @@ const Ruangan = (() => {
 
   function commentMarkup(post, root = false, count = 0) {
     const date = new Date(post.created_at);
-    return `<div class="discussion-entry"><div class="discussion-meta"><span class="discussion-name">${esc(post.guest_name)}</span><time class="discussion-time" datetime="${esc(post.created_at)}">${Number.isNaN(date.getTime()) ? "" : esc(dateFormat.format(date))}</time></div><p class="discussion-body">${esc(post.body)}</p><div class="discussion-actions">${root ? `<button type="button" class="btn sm" data-reply="${esc(post.id)}">Balas</button>${count ? `<span>${count} balasan</span>` : ""}` : ""}${moderator ? `<button type="button" class="btn sm del" data-post-delete="${esc(post.id)}">Padam</button>` : ""}</div></div>`;
+    const adminAuthor = post.is_admin === true;
+    return `<div class="discussion-entry"><div class="discussion-meta"><span class="discussion-name${adminAuthor ? " admin-author" : ""}">${esc(post.guest_name)}</span>${adminAuthor ? '<span class="discussion-admin-badge">Admin</span>' : ""}<time class="discussion-time" datetime="${esc(post.created_at)}">${Number.isNaN(date.getTime()) ? "" : esc(dateFormat.format(date))}</time></div><p class="discussion-body">${esc(post.body)}</p><div class="discussion-actions">${root ? `<button type="button" class="btn sm" data-reply="${esc(post.id)}">Balas</button>${count ? `<span>${count} balasan</span>` : ""}` : ""}${moderator ? `<button type="button" class="btn sm del" data-post-delete="${esc(post.id)}">Padam</button>` : ""}</div></div>`;
   }
 
   function renderDiscussion() {
@@ -451,6 +452,7 @@ const Ruangan = (() => {
     page = nextPage;
     translations = tr;
     moderator = admin;
+    el("discussion-name-label").textContent = moderator ? "Nama admin (wajib)" : "Nama tetamu (wajib)";
     hideTip();
     if (page === "baca") loadGlossary();
     if (page === "khazanah") loadGlossary(true);
