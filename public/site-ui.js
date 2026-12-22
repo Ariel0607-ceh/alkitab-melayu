@@ -46,7 +46,7 @@
     <p class="install-intro">Jika prompt pemasangan tidak muncul, ikuti langkah berikut pada telefon Android anda.</p>
     <ol class="install-steps" role="list">
       <li>
-        <span class="install-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M4.2 7.5 9 10m6-.1 4.3 7.4M10.2 15 6.5 18.9"/></svg></span>
+        <span class="install-step-icon" aria-hidden="true"><img src="/chrome-logo.svg" alt="" width="24" height="24"></span>
         <div><strong>1. Buka laman dalam Chrome</strong><small>Layari Alkitab Melayu menggunakan Google Chrome pada telefon Android.</small></div>
       </li>
       <li>
