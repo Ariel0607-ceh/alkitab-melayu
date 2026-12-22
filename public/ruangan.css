@@ -54,6 +54,10 @@
 .section-admin-list .item:last-child{border-bottom:0}
 .gloss-term{color:var(--gold);text-decoration:underline dotted var(--gold);text-decoration-skip-ink:none;text-underline-offset:.16em;cursor:pointer}
 .gloss-term:focus-visible{outline:none;text-decoration-thickness:2px;text-underline-offset:.2em}
+@media(hover:hover) and (pointer:fine){
+  .gloss-term{text-decoration:none;border-bottom:1px dotted currentColor;padding-bottom:.03em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+  .gloss-term:focus-visible{border-bottom-width:2px}
+}
 .gloss-tip{position:fixed;width:min(320px,calc(100vw - 24px));z-index:45;border:1px solid var(--gold);border-radius:12px;padding:13px 15px 14px;background:var(--panel);box-shadow:0 16px 40px -12px rgba(0,0,0,.55);max-height:min(45vh,320px);overflow:auto;text-align:left}
 .gloss-tip strong{display:block;color:var(--gold);font:600 21px/1.15 "Cormorant Garamond",Georgia,serif;margin-bottom:6px;overflow-wrap:anywhere}
 .gloss-tip p{font:400 14px/1.6 Inter,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;color:var(--ink)}
