@@ -57,13 +57,17 @@
     cursor.setAttribute("aria-pressed", String(cross));
     cursor.setAttribute("aria-label", cross ? "Kursor Salib Emas" : "Kursor biasa");
     cursor.title = cross ? "Kursor Salib Emas · Tukar ke kursor biasa" : "Kursor biasa · Tukar ke Salib Emas";
-    try { localStorage.setItem("am-cursor", mode); } catch {}
   }
 
-  try { setCursor(localStorage.getItem("am-cursor") || "normal"); }
-  catch { setCursor("normal"); }
+  // The original preference key was written automatically for every visitor.
+  // Store only an explicit choice under the new key so the cross is the default.
+  const cursorPreference = "am-cursor-choice";
+  try { setCursor(localStorage.getItem(cursorPreference) === "normal" ? "normal" : "cross"); }
+  catch { setCursor("cross"); }
   cursor.addEventListener("click", () => {
-    setCursor(document.documentElement.dataset.cursor === "cross" ? "normal" : "cross");
+    const mode = document.documentElement.dataset.cursor === "cross" ? "normal" : "cross";
+    setCursor(mode);
+    try { localStorage.setItem(cursorPreference, mode); } catch {}
   });
 
   // Use the original page text as the fallback when there is no saved content.
