@@ -21,6 +21,27 @@
   standalone.addEventListener?.("change", updateInstallButton);
   updateInstallButton();
 
+  const iosInstallGuide = `
+    <p class="install-intro">Buka laman ini dalam <strong>Safari</strong> pada iPhone atau iPad, kemudian ikuti langkah berikut.</p>
+    <ol class="install-steps" role="list">
+      <li>
+        <span class="install-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V2m-4 4 4-4 4 4M8 9H5a1 1 0 0 0-1 1v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a1 1 0 0 0-1-1h-3"/></svg></span>
+        <div><strong>1. Tekan Share (Kongsi)</strong><small>Jika ikon Share tidak kelihatan, buka menu halaman Safari terlebih dahulu.</small></div>
+      </li>
+      <li>
+        <span class="install-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 7v10m-5-5h10"/></svg></span>
+        <div><strong>2. Pilih Add to Home Screen</strong><small>Tatal ke bawah dalam menu Kongsi untuk mencari pilihan ini.</small></div>
+      </li>
+      <li>
+        <span class="install-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="2" y="6" width="20" height="12" rx="6" fill="currentColor"/><circle cx="16" cy="12" r="4" fill="var(--panel)"/></svg></span>
+        <div><strong>3. Hidupkan Open as Web App</strong><small>Jika pilihan ini dipaparkan, pastikan ia dihidupkan.</small></div>
+      </li>
+      <li>
+        <span class="install-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></span>
+        <div><strong>4. Tekan Add (Tambah)</strong><small>Ikon Alkitab Melayu akan muncul pada Home Screen. Tekan ikon tersebut untuk mula membaca.</small></div>
+      </li>
+    </ol>`;
+
   function showInstallHelp() {
     const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
       (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
@@ -36,8 +57,9 @@
       return;
     }
     dialog.className = "box install-box";
-    dialog.innerHTML = `<h3>Install App</h3><p></p><form method="dialog" class="bar" style="justify-content:flex-end"><button class="btn gold">Tutup</button></form>`;
-    dialog.querySelector("p").textContent = message;
+    dialog.setAttribute("aria-labelledby", "install-title");
+    dialog.innerHTML = `<h3 id="install-title">${ios ? "Pasang Alkitab Melayu" : "Install App"}</h3>${ios ? iosInstallGuide : "<p></p>"}<form method="dialog" class="bar" style="justify-content:flex-end"><button class="btn gold">Tutup</button></form>`;
+    if (!ios) dialog.querySelector("p").textContent = message;
     dialog.addEventListener("close", () => dialog.remove());
     document.body.append(dialog);
     dialog.showModal();
