@@ -346,22 +346,39 @@ const Ruangan = (() => {
   /* Wacana */
   const dateFormat = new Intl.DateTimeFormat("ms-MY", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
 
-  function commentMarkup(post, root = false, count = 0) {
+  function commentMarkup(post, count = 0, parent = null) {
     const date = new Date(post.created_at);
     const adminAuthor = post.is_admin === true;
-    return `<div class="discussion-entry"><div class="discussion-meta"><span class="discussion-name${adminAuthor ? " admin-author" : ""}">${esc(post.guest_name)}</span>${adminAuthor ? '<span class="discussion-admin-badge">Admin</span>' : ""}<time class="discussion-time" datetime="${esc(post.created_at)}">${Number.isNaN(date.getTime()) ? "" : esc(dateFormat.format(date))}</time></div><p class="discussion-body">${esc(post.body)}</p><div class="discussion-actions">${root ? `<button type="button" class="btn sm" data-reply="${esc(post.id)}">Balas</button>${count ? `<span>${count} balasan</span>` : ""}` : ""}${moderator ? `<button type="button" class="btn sm del" data-post-delete="${esc(post.id)}">Padam</button>` : ""}</div></div>`;
+    return `<div class="discussion-entry">${parent ? `<div class="discussion-parent">Balasan kepada ${esc(parent.guest_name)}</div>` : ""}<div class="discussion-meta"><span class="discussion-name${adminAuthor ? " admin-author" : ""}">${esc(post.guest_name)}</span>${adminAuthor ? '<span class="discussion-admin-badge">Admin</span>' : ""}<time class="discussion-time" datetime="${esc(post.created_at)}">${Number.isNaN(date.getTime()) ? "" : esc(dateFormat.format(date))}</time></div><p class="discussion-body">${esc(post.body)}</p><div class="discussion-actions"><button type="button" class="btn sm" data-reply="${esc(post.id)}">Balas</button>${count ? `<span>${count} balasan</span>` : ""}${moderator ? `<button type="button" class="btn sm del" data-post-delete="${esc(post.id)}">Padam</button>` : ""}</div></div>`;
   }
 
-  function renderDiscussion() {
-    const roots = posts.filter(post => !post.parent_id);
+  function replyMap() {
     const replies = new Map();
     for (const post of posts) if (post.parent_id) {
       if (!replies.has(post.parent_id)) replies.set(post.parent_id, []);
       replies.get(post.parent_id).push(post);
     }
+    return replies;
+  }
+
+  function renderThreadReplies(root, replies) {
+    const stack = (replies.get(root.id) || []).slice().reverse().map(post => ({ post, parent: root, depth: 1 }));
+    const markup = [];
+    while (stack.length) {
+      const { post, parent, depth } = stack.pop();
+      const children = replies.get(post.id) || [];
+      markup.push(`<div class="discussion-branch" style="--reply-indent:${Math.min(depth - 1, 3)}">${commentMarkup(post, children.length, parent)}</div>`);
+      for (let i = children.length - 1; i >= 0; i--) stack.push({ post: children[i], parent: post, depth: depth + 1 });
+    }
+    return markup.length ? `<div class="discussion-replies">${markup.join("")}</div>` : "";
+  }
+
+  function renderDiscussion() {
+    const roots = posts.filter(post => !post.parent_id);
+    const replies = replyMap();
     el("discussion-list").innerHTML = roots.map(root => {
       const children = replies.get(root.id) || [];
-      return `<article class="card discussion-thread" id="discussion-${esc(root.id)}">${commentMarkup(root, true, children.length)}${children.length ? `<div class="discussion-replies">${children.map(child => commentMarkup(child)).join("")}</div>` : ""}</article>`;
+      return `<article class="card discussion-thread" id="discussion-${esc(root.id)}">${commentMarkup(root, children.length)}${renderThreadReplies(root, replies)}</article>`;
     }).join("");
     el("discussion-more").classList.toggle("hide", !hasMore);
     status("discussion-list-status", roots.length ? "" : "Belum ada perbincangan. Mulakan wacana pertama.");
@@ -437,11 +454,18 @@ const Ruangan = (() => {
       el("reply-context").classList.remove("hide");
       el("discussion-send").textContent = "Hantar balasan";
       el(moderator || el("guest-name").value.trim() ? "discussion-body" : "guest-name").focus();
-    } else if (moderator && await ask(post.parent_id ? "Padam balasan ini?" : "Padam perbincangan ini dan semua balasannya?")) {
+    } else if (moderator && await ask("Padam komen ini dan semua balasannya?")) {
       try {
         await write("deleteComment", { id: post.id });
-        posts = posts.filter(item => item.id !== post.id && item.parent_id !== post.id);
-        if (replyTo === post.id) cancelReply();
+        const replies = replyMap(), removed = new Set([post.id]), pending = [post.id];
+        while (pending.length) {
+          for (const child of replies.get(pending.pop()) || []) if (!removed.has(child.id)) {
+            removed.add(child.id);
+            pending.push(child.id);
+          }
+        }
+        posts = posts.filter(item => !removed.has(item.id));
+        if (removed.has(replyTo)) cancelReply();
         renderDiscussion();
         status("discussion-status", "Komen dipadam.");
       } catch (error) { status("discussion-status", error.message, true); }

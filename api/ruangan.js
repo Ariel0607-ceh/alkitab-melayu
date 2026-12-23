@@ -29,7 +29,11 @@ async function readSection(section, page) {
   const roots = await sql`select id, parent_id, case when is_admin then ${ADMIN_NAME} else guest_name end as guest_name, body, is_admin, created_at from wacana_posts where parent_id is null order by created_at desc, id desc limit ${PAGE_SIZE + 1} offset ${commentPage(page) * PAGE_SIZE}`;
   const threads = roots.slice(0, PAGE_SIZE);
   if (!threads.length) return { posts: [], hasMore: false };
-  const replies = await sql`select id, parent_id, case when is_admin then ${ADMIN_NAME} else guest_name end as guest_name, body, is_admin, created_at from wacana_posts where parent_id = any(${threads.map(row => row.id)}::text[]) order by created_at, id`;
+  const replies = await sql`with recursive descendants as (
+    select id, parent_id, guest_name, body, is_admin, created_at from wacana_posts where parent_id = any(${threads.map(row => row.id)}::text[])
+    union all
+    select p.id, p.parent_id, p.guest_name, p.body, p.is_admin, p.created_at from wacana_posts p join descendants d on p.parent_id = d.id
+  ) select id, parent_id, case when is_admin then ${ADMIN_NAME} else guest_name end as guest_name, body, is_admin, created_at from descendants order by created_at, id`;
   return { posts: [...threads, ...replies], hasMore: roots.length > PAGE_SIZE };
 }
 
@@ -59,7 +63,7 @@ async function writeSection(op, body, req) {
     const adminAuthor = isAdmin(req);
     const { name, body: comment, parentId } = validateComment(body, adminAuthor);
     if (parentId) {
-      const parent = await sql`select id from wacana_posts where id=${parentId} and parent_id is null`;
+      const parent = await sql`select id from wacana_posts where id=${parentId}`;
       if (!parent.length) throw Error("Perbincangan ini tidak lagi tersedia.");
     }
     const visitor = visitorHash(req);
