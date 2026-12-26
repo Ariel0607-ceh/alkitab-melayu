@@ -77,7 +77,7 @@
       window.alert(message);
       return;
     }
-    dialog.className = "box install-box";
+    dialog.className = "box site-dialog install-box";
     dialog.setAttribute("aria-labelledby", "install-title");
     const guide = ios ? iosInstallGuide : android ? androidInstallGuide : null;
     dialog.innerHTML = `<h3 id="install-title">${guide ? "Pasang Alkitab Melayu" : "Install App"}</h3>${guide || "<p></p>"}<form method="dialog" class="bar" style="justify-content:flex-end"><button class="btn gold">Tutup</button></form>`;
@@ -265,6 +265,21 @@
     if (event.key === "Escape" && !event.defaultPrevented && !document.querySelector("dialog[open]")) closeHeaderMenu();
   });
   window.addEventListener("hashchange", closeHeaderMenu);
+
+  const readingTip = document.getElementById("reading-tip");
+  if (readingTip) {
+    const showReadingTip = () => {
+      if (typeof readingTip.showModal !== "function") {
+        window.alert(document.getElementById("reading-tip-message").textContent);
+      } else if (!readingTip.open) {
+        readingTip.showModal();
+      }
+    };
+    showReadingTip();
+    window.addEventListener("pageshow", event => {
+      if (event.persisted) showReadingTip();
+    });
+  }
 
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("/sw.js").catch(error => console.warn("Service worker:", error.message));

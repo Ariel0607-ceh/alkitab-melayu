@@ -178,10 +178,13 @@ img,svg,video,canvas{max-width:100%;height:auto}
   html[data-cursor="cross"] :is(a,button,summary,label.tg,select,.dd,.chip){cursor:url('/cross-cursor.png') 8 5,pointer}
   html[data-cursor="cross"] :is(input:not([type="checkbox"]),textarea){cursor:text}
 }
-.box.install-box p{font:400 15px/1.65 Inter,sans-serif;color:var(--mute)}
+.box.site-dialog p{font:400 15px/1.65 Inter,sans-serif;color:var(--mute)}
 .box.install-box strong{color:var(--ink)}
-.box.install-box{color:var(--ink);max-width:440px;width:calc(100% - 32px);max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow-y:auto}
-.box.install-box::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(4px)}
+.box.site-dialog{color:var(--ink);max-width:440px;width:calc(100% - 32px);max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow-y:auto}
+.site-dialog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(4px)}
+.reading-tip{text-align:center}
+.reading-tip h2{font:600 30px/1.1 "Cormorant Garamond",Georgia,serif;color:var(--gold);margin:0 0 12px}
+.reading-tip .btn{min-height:44px}
 .install-steps{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:15px}
 .install-steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start}
 .install-step-icon{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--goldbg);color:var(--gold)}
@@ -451,6 +454,12 @@ img,svg,video,canvas{max-width:100%;height:auto}
 <footer class="site-foot">Diselenggarakan Oleh <strong>Si Pusak Puteh</strong></footer>
 <div id="toast"></div>
 <div class="gloss-tip hide" id="gloss-tip" role="tooltip"><strong id="gloss-tip-word"></strong><p id="gloss-tip-meaning"></p></div>
+
+<dialog class="box site-dialog reading-tip" id="reading-tip" aria-labelledby="reading-tip-title" aria-describedby="reading-tip-message">
+  <h2 id="reading-tip-title">Untuk bacaan yang lebih selesa</h2>
+  <p id="reading-tip-message">Kami sarankan anda membuka Alkitab Melayu pada komputer riba atau komputer meja untuk menikmati paparan yang lebih luas.</p>
+  <form method="dialog"><button class="btn gold" autofocus>Teruskan</button></form>
+</dialog>
 
 <script src="/site-ui.js"></script>
 <script src="/ruangan.js"></script>
