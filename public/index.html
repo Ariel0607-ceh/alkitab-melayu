@@ -20,10 +20,9 @@ body{background:var(--bg);color:var(--ink);font:15px/1.6 Inter,system-ui,sans-se
 .serif{font-family:"Cormorant Garamond",Georgia,serif}
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px clamp(16px,4vw,48px);background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .logo{font:600 26px "Cormorant Garamond",Georgia,serif;letter-spacing:.04em}.logo b{color:var(--gold);font-weight:600}
-nav{display:flex;gap:6px;align-items:center}
-nav a,.btn{cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--ink);padding:8px 16px;border-radius:99px;font:500 13px Inter,sans-serif;text-decoration:none;letter-spacing:.04em;transition:.2s}
-nav a:hover,.btn:hover{border-color:var(--gold);color:var(--gold)}
-nav a.on,.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--bg)}
+.btn{cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--ink);padding:8px 16px;border-radius:99px;font:500 13px Inter,sans-serif;text-decoration:none;letter-spacing:.04em;transition:.2s}
+.btn:hover{border-color:var(--gold);color:var(--gold)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--bg)}
 .btn.gold:hover{color:var(--bg);opacity:.88}.btn.sm{padding:5px 12px;font-size:12px}.btn.del{color:#c0392b;border-color:color-mix(in srgb,#c0392b 40%,var(--line))}.btn.del:hover{border-color:#c0392b;color:#fff;background:#c0392b}.btn.red{background:#c0392b;border-color:#c0392b;color:#fff}.btn.red:hover{color:#fff;opacity:.88}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.55);backdrop-filter:blur(4px);display:grid;place-items:center;z-index:20;padding:20px}.box{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px;max-width:420px;width:100%;box-shadow:var(--sh)}.box p{margin:0 0 20px;font:500 22px/1.3 "Cormorant Garamond",serif}
 main{max-width:1180px;margin:0 auto;padding:clamp(20px,4vw,48px) clamp(16px,4vw,48px) 80px}
@@ -61,7 +60,7 @@ h3{font:500 26px "Cormorant Garamond",serif;margin:0 0 16px}
 #toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:var(--gold);color:var(--bg);padding:10px 20px;border-radius:99px;font-weight:500;opacity:0;transition:.3s;pointer-events:none;z-index:9}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 .hide{display:none!important}
-@media(max-width:760px){.grid2{grid-template-columns:1fr}.vhead{display:none}.vrow{grid-template-columns:2rem minmax(0,1fr);gap:8px 12px}.vrow .vt{grid-column:2}.vt .lbl{display:block;font:500 10px Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}.logo{font-size:21px}nav a{padding:7px 12px}}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}.vhead{display:none}.vrow{grid-template-columns:2rem minmax(0,1fr);gap:8px 12px}.vrow .vt{grid-column:2}.vt .lbl{display:block;font:500 10px Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}}
 
 .dd{position:relative}
 .ddb{width:100%;min-width:190px;display:flex;align-items:center;justify-content:space-between;gap:14px;cursor:pointer;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 16px;font:500 20px/1.2 "Cormorant Garamond",Georgia,serif;transition:.2s}
@@ -106,10 +105,7 @@ main,.card,.grid2>*,.row>div,.item>div{min-width:0}
 img,svg,video,canvas{max-width:100%;height:auto}
 @media(max-width:900px){.grid2{grid-template-columns:1fr!important}}
 @media(max-width:760px){
- header{padding:10px 14px;gap:6px 8px;flex-wrap:wrap}
- nav{margin-left:auto}
  .logo{font-size:20px;white-space:nowrap}
- nav{gap:4px}nav a{padding:7px 12px;font-size:12.5px}
  main{padding:16px 14px 64px}
  .hero{padding:6px 0 18px}.hero h1{font-size:clamp(30px,9vw,40px)}.hero p{font-size:14px}
  .card{padding:16px;border-radius:16px}
@@ -130,7 +126,7 @@ img,svg,video,canvas{max-width:100%;height:auto}
  textarea{min-height:130px}
  .item{flex-wrap:wrap}.item>div:first-child{flex:1 1 180px}.acts{gap:8px}
 }
-@media(max-width:420px){.logo{font-size:18px}nav a{padding:6px 10px;font-size:12px}}
+@media(max-width:420px){.logo{font-size:18px}}
 @media(max-width:380px){#rMode{grid-template-columns:1fr}}
 @media(pointer:coarse){.do{padding:11px 12px}.dd.ch .do{padding:12px 0}}
 
@@ -175,8 +171,6 @@ img,svg,video,canvas{max-width:100%;height:auto}
 @media(max-width:480px){.rw-blk{padding:62px 20px 22px}.rw-no{top:18px;left:20px}}
 
 /* Install, reading preference and compact admin panels */
-.install-btn{margin-right:12px;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;border-color:var(--gold);color:var(--gold)}
-.install-btn svg{width:16px;height:16px;flex:none}
 .cursor-btn{font-size:17px;padding:7px 12px;min-width:38px;line-height:1.1}
 .cursor-btn[aria-pressed="true"]{color:var(--gold);border-color:var(--gold);background:var(--goldbg)}
 @media(pointer:fine){
@@ -222,8 +216,7 @@ img,svg,video,canvas{max-width:100%;height:auto}
 .btn:disabled{opacity:.38;cursor:default;pointer-events:none}
 .site-foot{text-align:center;border-top:1px solid var(--line);padding:24px 16px 32px;color:var(--mute);font:500 16px/1.4 "Cormorant Garamond",Georgia,serif;letter-spacing:.03em}
 .site-foot strong{color:var(--gold);font-weight:600}
-@media(max-width:760px){header nav{flex-wrap:wrap;justify-content:flex-end}.install-btn{margin-right:5px;padding:7px 11px;font-size:12px;min-height:34px}.install-btn svg{width:14px;height:14px}.cursor-btn{min-height:34px;padding:6px 10px}.admin-card-fold>summary{padding:15px 16px}.admin-card-fold>.admin-card-body{padding:16px}.fold-body{max-height:48vh}}
-@media(max-width:480px){header nav{justify-content:flex-start;width:100%;margin-left:0}.install-btn{margin-right:8px}.cursor-btn{margin-left:auto}}
+@media(max-width:760px){.admin-card-fold>summary{padding:15px 16px}.admin-card-fold>.admin-card-body{padding:16px}.fold-body{max-height:48vh}}
 @media(prefers-reduced-motion:reduce){.admin-fold summary::before{transition:none}}
 </style>
 </head>
@@ -233,13 +226,23 @@ img,svg,video,canvas{max-width:100%;height:auto}
     <img src="AMLog.png" alt="Logo" style="height: 32px; width: auto;">
     <span>Alkitab <b>Melayu</b></span>
   </div>
-  <nav>
-    <button type="button" class="btn install-btn" id="install-app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 15v5h14v-5"/></svg>Install App</button>
-    <a href="#baca" id="n-baca">Baca</a><a href="#khazanah" id="n-khazanah">Khazanah Kata</a><a href="#tawarikh" id="n-tawarikh">Tawarikh</a><a href="#wacana" id="n-wacana">Wacana</a><a href="#riwayat" id="n-riwayat">Riwayat</a><a href="#admin" id="n-admin">Admin</a>
-  </nav>
-  <div class="header-tools">
-    <button type="button" class="btn cursor-btn" id="cursor-mode" aria-label="Kursor Salib Emas" title="Kursor Salib Emas · Tukar ke kursor biasa" aria-pressed="true">✝</button>
-    <button type="button" id="out" class="btn hide">Keluar</button><button type="button" id="theme" class="btn" title="Tema" aria-label="Tukar tema">◐</button>
+  <button type="button" class="btn header-menu" id="header-menu" aria-expanded="false" aria-controls="header-panel">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16"/></svg>Menu
+  </button>
+  <div class="header-panel" id="header-panel">
+    <nav class="header-nav" aria-label="Navigasi utama">
+      <button type="button" class="header-link install-btn" id="install-app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 15v5h14v-5"/></svg>Install App</button>
+      <a class="header-link" href="#baca" id="n-baca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h3v14H3zm6 0h3v14H9zm6 1 3-1 3 13-3 1z"/></svg>Baca</a>
+      <a class="header-link" href="#khazanah" id="n-khazanah"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 18V4h14v16H7a2 2 0 0 1 0-4h12M9 8h6m-6 4h6"/></svg>Khazanah Kata</a>
+      <a class="header-link" href="#tawarikh" id="n-tawarikh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h11v14H8a2 2 0 0 0-2 2V6a2 2 0 0 1 2-2Zm-2 16h13M10 8h5m-5 4h5"/></svg>Tawarikh</a>
+      <a class="header-link" href="#wacana" id="n-wacana"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H9l-5 4z"/></svg>Wacana</a>
+      <a class="header-link" href="#riwayat" id="n-riwayat"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5m0-8h.01"/></svg>Riwayat</a>
+      <a class="header-link" href="#admin" id="n-admin"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v2"/></svg>Admin</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" class="btn cursor-btn" id="cursor-mode" aria-label="Kursor Salib Emas" title="Kursor Salib Emas · Tukar ke kursor biasa" aria-pressed="true">✝</button>
+      <button type="button" id="out" class="btn hide">Keluar</button><button type="button" id="theme" class="btn" title="Tema" aria-label="Tukar tema">◐</button>
+    </div>
   </div>
 </header>
 <main>
@@ -480,7 +483,7 @@ $("theme").onclick=()=>{const cur=document.documentElement.getAttribute("data-th
 
 /* routing */
 function route(){const pages=["baca","khazanah","tawarikh","wacana","riwayat","admin"],hash=location.hash.slice(1),page=pages.includes(hash)?hash:"baca",login=page==="admin"&&!S.admin;
- pages.forEach(p=>{$("v-"+p).classList.toggle("hide",p!==page||login);$("n-"+p).classList.toggle("on",p===page)});$("v-login").classList.toggle("hide",!login);$("out").classList.toggle("hide",!S.admin);
+ pages.forEach(p=>{$("v-"+p).classList.toggle("hide",p!==page||login);const link=$("n-"+p);if(p===page)link.setAttribute("aria-current","page");else link.removeAttribute("aria-current")});$("v-login").classList.toggle("hide",!login);$("out").classList.toggle("hide",!S.admin);
  Ruangan.route(page,S.tr,S.admin);if(page==="admin"&&!login)renderAdmin();else if(page==="baca")renderReader();scrollTo(0,0)}
 addEventListener("hashchange",route);
 

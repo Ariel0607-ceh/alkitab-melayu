@@ -244,6 +244,28 @@
     }
   });
 
+  const menu = document.getElementById("header-menu");
+  const panel = document.getElementById("header-panel");
+
+  function closeHeaderMenu() {
+    if (menu.getAttribute("aria-expanded") !== "true") return;
+    if (panel.contains(document.activeElement)) menu.focus();
+    menu.setAttribute("aria-expanded", "false");
+  }
+
+  menu.addEventListener("click", () => {
+    menu.setAttribute("aria-expanded", String(menu.getAttribute("aria-expanded") !== "true"));
+  });
+  document.addEventListener("click", event => {
+    if (event.target.closest("dialog")) return;
+    if (panel.contains(event.target) && !event.target.closest(".header-nav a")) return;
+    if (!menu.contains(event.target)) closeHeaderMenu();
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && !event.defaultPrevented && !document.querySelector("dialog[open]")) closeHeaderMenu();
+  });
+  window.addEventListener("hashchange", closeHeaderMenu);
+
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("/sw.js").catch(error => console.warn("Service worker:", error.message));
   }

@@ -1,8 +1,33 @@
-.site-header{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center}
-.site-header nav{flex-wrap:wrap;justify-content:flex-end;min-width:0}
-.site-header nav a{white-space:nowrap}
+.site-header .logo{flex:none}
+.header-panel,.header-nav{display:flex;align-items:center;gap:4px}
+.header-panel{gap:12px}
+.header-nav{flex-wrap:wrap;justify-content:flex-end}
+.header-link,.header-menu{display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap}
+.header-link{padding:9px 10px;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--ink);font:500 13px/1.25 Inter,sans-serif;text-decoration:none;cursor:pointer}
+.header-link svg,.header-menu svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.header-link:hover,.header-link[aria-current="page"]{color:var(--gold);background:var(--goldbg)}
+.header-link:focus-visible,.header-menu:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.header-nav .install-btn{margin-right:6px;border-color:var(--line);color:var(--gold)}
+.site-header .header-menu{display:none}
 .header-tools{display:flex;align-items:center;justify-content:flex-end;gap:6px}
 .header-tools .btn{flex:none;margin:0;padding:8px 12px;min-height:34px}
+@media(1200px < width <= 1320px){
+ .site-header{padding-inline:24px}
+ .header-link{padding-inline:8px}
+}
+@media(max-width:1200px){
+ .site-header{padding:10px clamp(14px,4vw,32px)}
+ .site-header .header-menu{display:inline-flex;min-height:44px;padding:6px 14px;border-color:color-mix(in srgb,var(--ink) 25%,var(--line));border-radius:10px;color:var(--gold);font:600 21px/1 "Cormorant Garamond",Georgia,serif}
+ .header-menu svg{width:19px;height:19px}
+ .header-menu[aria-expanded="true"]{background:var(--goldbg);border-color:var(--gold)}
+ .header-panel{display:none;position:absolute;top:calc(100% + 6px);right:clamp(14px,4vw,32px);width:min(280px,calc(100% - 28px));max-height:calc(100dvh - 80px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));overflow:auto;padding:8px;border:1px solid var(--line);border-radius:12px;background:var(--panel);box-shadow:var(--sh)}
+ .header-menu[aria-expanded="true"]+.header-panel{display:block}
+ .header-nav{display:grid;justify-content:stretch}
+ .header-link{justify-content:flex-start;min-height:44px;padding-inline:12px}
+ .header-nav .install-btn{margin:0}
+ .header-tools{justify-content:flex-start;margin-top:8px;padding:8px 4px 2px;border-top:1px solid var(--line)}
+ .header-tools .btn{min-height:44px;min-width:44px}
+}
 .ruangan{max-width:860px;margin:auto;display:grid;gap:20px}
 .section-note{color:var(--mute);font-size:13px;margin:0 0 15px}
 .section-status{font-size:13px;color:var(--mute);margin:0;min-height:1.25em}
@@ -65,5 +90,4 @@
 .gloss-tip strong{display:block;color:var(--gold);font:600 21px/1.15 "Cormorant Garamond",Georgia,serif;margin-bottom:6px;overflow-wrap:anywhere}
 .gloss-tip p{font:400 14px/1.6 Inter,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;color:var(--ink)}
 @media(pointer:fine){html[data-cursor="cross"] .gloss-term{cursor:url('/cross-cursor.png') 8 5,pointer}}
-@media(max-width:1040px){.site-header{grid-template-columns:minmax(0,1fr) auto;gap:8px}.site-header nav{grid-column:1/-1;grid-row:2;width:100%;justify-content:flex-start;margin-left:0}.header-tools{grid-column:2;grid-row:1}}
-@media(max-width:760px){.site-header nav{gap:5px}.site-header nav a{padding:7px 10px;font-size:12px}.header-tools{gap:4px}.header-tools .btn{padding:6px 10px;font-size:12px}.header-tools .cursor-btn{font-size:17px}.ruangan{gap:15px}.discussion-thread,.dictionary-entry,.history-entry{padding:16px}.discussion-replies{margin-left:6px;padding-left:12px}.history-entry{grid-template-columns:1fr;gap:13px}.history-year{padding:0 0 12px;border-right:0;border-bottom:1px solid var(--line);font-size:27px}.history-year small{display:inline;margin:0 0 0 10px}.history-body h2{font-size:25px}.history-text{font-size:18px}.discussion-compose .section-field:first-child{max-width:none}}
+@media(max-width:760px){.ruangan{gap:15px}.discussion-thread,.dictionary-entry,.history-entry{padding:16px}.discussion-replies{margin-left:6px;padding-left:12px}.history-entry{grid-template-columns:1fr;gap:13px}.history-year{padding:0 0 12px;border-right:0;border-bottom:1px solid var(--line);font-size:27px}.history-year small{display:inline;margin:0 0 0 10px}.history-body h2{font-size:25px}.history-text{font-size:18px}.discussion-compose .section-field:first-child{max-width:none}}
